@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browniech3rry - Admin Chat</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #1a1a2e;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ===== TOP NAVBAR ===== */
+        .admin-topbar {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            padding: 0 20px 0 72px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-shrink: 0;
+            z-index: 100;
+        }
+        .topbar-brand {
+            font-size: 1rem; font-weight: 800;
+            color: #f472b6; letter-spacing: 0.5px;
+        }
+        .topbar-sep { color: rgba(255,255,255,0.15); }
+        .topbar-title { font-size: 0.85rem; color: rgba(255,255,255,0.5); font-weight: 500; }
+        .admin-badge {
+            margin-left: auto;
+            background: rgba(214,51,132,0.2);
+            color: #f472b6;
+            border: 1px solid rgba(214,51,132,0.4);
+            padding: 3px 12px; border-radius: 50px;
+            font-size: 0.7rem; font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== MAIN SPLIT LAYOUT ===== */
+        .chat-layout {
+            flex: 1;
+            display: flex;
+            overflow: hidden;
+        }
+
+        /* ===== LEFT SIDEBAR ===== */
+        .chat-sidebar {
+            width: 280px;
+            min-width: 280px;
+            background: #16213e;
+            border-right: 1px solid rgba(255,255,255,0.06);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .sidebar-header {
+            padding: 16px 18px 12px;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .sidebar-header h3 {
+            font-size: 0.8rem; font-weight: 700;
+            color: rgba(255,255,255,0.4);
+            text-transform: uppercase; letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        .sidebar-search {
+            width: 100%;
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 10px;
+            padding: 8px 12px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.8rem;
+            outline: none;
+        }
+        .sidebar-search::placeholder { color: rgba(255,255,255,0.25); }
+        .sidebar-search:focus { border-color: rgba(214,51,132,0.4); }
+
+        .sidebar-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px 0;
+        }
+        .sidebar-list::-webkit-scrollbar { width: 4px; }
+        .sidebar-list::-webkit-scrollbar-track { background: transparent; }
+        .sidebar-list::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+
+        /* Chat room item */
+        .chat-room {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 18px;
+            cursor: pointer;
+            transition: background 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .chat-room:hover { background: rgba(255,255,255,0.04); }
+        .chat-room.active {
+            background: rgba(214,51,132,0.1);
+            border-left-color: #d63384;
+        }
+
+        .room-avatar {
+            width: 42px; height: 42px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d63384, #b5276d);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.1rem; flex-shrink: 0;
+            position: relative;
+        }
+        .room-avatar .unread-dot {
+            position: absolute;
+            top: 0; right: 0;
+            width: 10px; height: 10px;
+            background: #22c55e;
+            border-radius: 50%;
+            border: 2px solid #16213e;
+            display: none;
+        }
+        .room-avatar .unread-dot.show { display: block; }
+
+        .room-info { flex: 1; min-width: 0; }
+        .room-name {
+            font-size: 0.85rem; font-weight: 600;
+            color: #fff; margin-bottom: 2px;
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .room-preview {
+            font-size: 0.72rem; color: rgba(255,255,255,0.35);
+            white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+        }
+        .room-time {
+            font-size: 0.65rem; color: rgba(255,255,255,0.25);
+            flex-shrink: 0;
+        }
+
+        /* Sidebar footer */
+        .sidebar-footer {
+            padding: 12px 18px;
+            border-top: 1px solid rgba(255,255,255,0.06);
+        }
+        .btn-clear-all {
+            width: 100%;
+            background: rgba(248,215,218,0.1);
+            color: #f87171;
+            border: 1px solid rgba(248,113,113,0.2);
+            border-radius: 10px;
+            padding: 8px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.2s;
+            display: flex; align-items: center; justify-content: center; gap: 6px;
+        }
+        .btn-clear-all:hover { background: rgba(248,113,113,0.2); }
+
+        /* ===== RIGHT CHAT PANEL ===== */
+        .chat-panel {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            background: #ebe5dc;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4c9bc' fill-opacity='0.3'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        /* Chat panel header */
+        .panel-header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+            flex-shrink: 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        .panel-avatar {
+            width: 38px; height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #d63384, #b5276d);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1rem;
+        }
+        .panel-name { font-size: 0.9rem; font-weight: 700; color: #1a1a2e; }
+        .panel-status { font-size: 0.72rem; color: #22c55e; }
+        .online-dot {
+            display: inline-block;
+            width: 7px; height: 7px;
+            background: #22c55e;
+            border-radius: 50%;
+            margin-right: 4px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Chat messages */
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .chat-messages::-webkit-scrollbar { width: 4px; }
+        .chat-messages::-webkit-scrollbar-track { background: transparent; }
+        .chat-messages::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.15); border-radius: 4px; }
+
+        .date-sep {
+            text-align: center;
+            font-size: 0.72rem;
+            color: rgba(0,0,0,0.4);
+            background: rgba(255,255,255,0.6);
+            padding: 3px 14px; border-radius: 50px;
+            align-self: center; margin: 4px 0;
+        }
+
+        /* Bubbles */
+        .msg-row {
+            display: flex;
+            align-items: flex-end;
+            gap: 8px;
+        }
+        .msg-row.admin-reply { flex-direction: row-reverse; }
+
+        .bubble {
+            width: fit-content;
+            max-width: 70%;
+            padding: 10px 16px;
+            border-radius: 18px;
+            font-size: 0.88rem;
+            line-height: 1.6;
+            word-break: break-word;
+        }
+        .msg-row.customer .bubble {
+            background: #fff;
+            color: #333;
+            border-bottom-left-radius: 4px;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.1);
+        }
+        .msg-row.admin-reply .bubble {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 2px 8px rgba(102,126,234,0.35);
+        }
+
+        .msg-time {
+            font-size: 0.65rem;
+            color: rgba(0,0,0,0.35);
+            white-space: nowrap;
+            margin-bottom: 2px;
+        }
+
+        .msg-avatar-user {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: #e9ecef;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; flex-shrink: 0;
+        }
+        .msg-avatar-admin {
+            width: 30px; height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.8rem; flex-shrink: 0;
+        }
+
+        /* Empty state */
+        .empty-state {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: rgba(0,0,0,0.3);
+            gap: 10px;
+        }
+        .empty-state .icon { font-size: 3rem; }
+        .empty-state p { font-size: 0.85rem; }
+
+        /* Input bar */
+        .chat-input-bar {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            flex-shrink: 0;
+        }
+        .admin-label {
+            font-size: 0.72rem; font-weight: 700;
+            color: #667eea;
+            background: #f0f0ff;
+            padding: 4px 10px; border-radius: 50px;
+            white-space: nowrap;
+        }
+        .chat-input {
+            flex: 1;
+            border: 2px solid #eee;
+            border-radius: 50px;
+            padding: 10px 18px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.88rem;
+            outline: none;
+            transition: border-color 0.25s;
+            background: #f8f8f8;
+            resize: none;
+            max-height: 100px;
+            overflow-y: auto;
+        }
+        .chat-input:focus { border-color: #667eea; background: #fff; }
+        .btn-send {
+            width: 42px; height: 42px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none; border-radius: 50%;
+            color: #fff; font-size: 0.95rem;
+            cursor: pointer; transition: all 0.25s;
+            display: flex; align-items: center; justify-content: center;
+            flex-shrink: 0;
+        }
+        .btn-send:hover { transform: scale(1.1); box-shadow: 0 4px 15px rgba(102,126,234,0.4); }
+        .btn-send:active { transform: scale(0.95); }
+
+        /* Hamburger override */
+        .hamburger { background: rgba(255,255,255,0.08) !important; }
+        .hamburger span { background: #fff !important; }
+
+        /* Mobile: hide sidebar, show toggle */
+        @media (max-width: 768px) {
+            .chat-sidebar {
+                position: fixed;
+                left: -280px;
+                top: 58px;
+                height: calc(100vh - 58px);
+                z-index: 500;
+                transition: left 0.3s ease;
+            }
+            .chat-sidebar.show { left: 0; }
+            .bubble { max-width: 88%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hamburger (for side nav menu) -->
+    <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+    </div>
+
+    <!-- Side Nav Menu -->
+    <nav class="menu" id="menu">
+        <div class="menu-brand">Browniech3rry</div>
+        <a href="index.html">🏠 Home</a>
+        <a href="products.html">👗 Products</a>
+        <a href="contact.html">💬 Chat with Us</a>
+        <hr style="border-color:rgba(255,255,255,0.08);margin:8px 20px;">
+        <a href="input.html">📦 Stock Input</a>
+        <a href="Customer data.html">📋 Customer Data</a>
+        <a href="admin-chat.html">🛠️ Admin Chat</a>
+        <a href="login.html">🔐 Log In / Log Out</a>
+    </nav>
+
+    <!-- Top Navbar -->
+    <div class="admin-topbar">
+        <span class="topbar-brand">Browniech3rry</span>
+        <span class="topbar-sep">|</span>
+        <span class="topbar-title">🛠️ Admin Chat Panel</span>
+        <span class="admin-badge">ADMIN</span>
+    </div>
+
+    <!-- Split Layout -->
+    <div class="chat-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <div class="chat-sidebar" id="chatSidebar">
+            <div class="sidebar-header">
+                <h3>💬 Conversations</h3>
+                <input class="sidebar-search" type="text" placeholder="Search...">
+            </div>
+
+            <div class="sidebar-list" id="sidebarList">
+                <!-- Chat room item — main customer chat -->
+                <div class="chat-room active" id="mainRoom" onclick="selectRoom('main')">
+                    <div class="room-avatar">
+                        🍒
+                        <div class="unread-dot" id="unreadDot"></div>
+                    </div>
+                    <div class="room-info">
+                        <div class="room-name">Customer Chat</div>
+                        <div class="room-preview" id="roomPreview">No messages yet</div>
+                    </div>
+                    <div class="room-time" id="roomTime"></div>
+                </div>
+            </div>
+
+            <div class="sidebar-footer">
+                <button class="btn-clear-all" id="clearBtn">
+                    <i class="fas fa-trash"></i> Clear All Messages
+                </button>
+            </div>
+        </div>
+
+        <!-- RIGHT CHAT PANEL -->
+        <div class="chat-panel">
+
+            <!-- Panel Header -->
+            <div class="panel-header">
+                <div class="panel-avatar">🍒</div>
+                <div>
+                    <div class="panel-name">Customer Chat</div>
+                    <div class="panel-status">
+                        <span class="online-dot"></span>Active
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messages -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="date-sep">Today</div>
+                <div id="messagesContainer"></div>
+            </div>
+
+            <!-- Input Bar -->
+            <div class="chat-input-bar">
+                <span class="admin-label">🛠️ Admin</span>
+                <textarea class="chat-input" id="chatInput" placeholder="พิมพ์คำตอบ..." rows="1"></textarea>
+                <button class="btn-send" id="sendBtn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="menu.js" defer></script>
+    <script>
+    const STORAGE_KEY = "browniech3rry_chat";
+
+    const chatMessages   = document.getElementById("chatMessages");
+    const messagesContainer = document.getElementById("messagesContainer");
+    const chatInput      = document.getElementById("chatInput");
+    const sendBtn        = document.getElementById("sendBtn");
+    const clearBtn       = document.getElementById("clearBtn");
+    const roomPreview    = document.getElementById("roomPreview");
+    const roomTime       = document.getElementById("roomTime");
+    const unreadDot      = document.getElementById("unreadDot");
+
+    function getMessages() {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    }
+    function saveMessages(msgs) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(msgs));
+    }
+    function formatTime(ts) {
+        return new Date(ts).toLocaleTimeString("th-TH", { hour: "2-digit", minute: "2-digit" });
+    }
+    function escapeHtml(str) {
+        return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/\n/g,"<br>");
+    }
+
+    function updateSidebarPreview(msgs) {
+        if (msgs.length === 0) {
+            roomPreview.textContent = "No messages yet";
+            roomTime.textContent = "";
+            unreadDot.classList.remove("show");
+            return;
+        }
+        const last = msgs[msgs.length - 1];
+        const prefix = last.sender === "user" ? "👤 " : "🛠️ ";
+        roomPreview.textContent = prefix + last.text.substring(0, 30) + (last.text.length > 30 ? "…" : "");
+        roomTime.textContent = formatTime(last.ts);
+
+        // Show unread dot if last message is from user
+        if (last.sender === "user") {
+            unreadDot.classList.add("show");
+        } else {
+            unreadDot.classList.remove("show");
+        }
+    }
+
+    function renderMessages() {
+        const msgs = getMessages();
+        messagesContainer.innerHTML = "";
+
+        if (msgs.length === 0) {
+            messagesContainer.innerHTML = `
+                <div style="text-align:center;padding:60px 20px;color:rgba(0,0,0,0.3);">
+                    <div style="font-size:3rem;margin-bottom:10px;">💬</div>
+                    <p style="font-size:0.85rem;">ยังไม่มีข้อความจากลูกค้า</p>
+                </div>`;
+            updateSidebarPreview([]);
+            return;
+        }
+
+        msgs.forEach(msg => {
+            const isAdmin = msg.sender === "admin";
+            const row = document.createElement("div");
+            row.className = "msg-row " + (isAdmin ? "admin-reply" : "customer");
+
+            if (!isAdmin) {
+                row.innerHTML = `
+                    <div class="msg-avatar-user">👤</div>
+                    <div>
+                        <div class="bubble">${escapeHtml(msg.text)}</div>
+                        <div class="msg-time" style="margin-left:4px;">Customer · ${formatTime(msg.ts)}</div>
+                    </div>`;
+            } else {
+                row.innerHTML = `
+                    <div style="display:flex;flex-direction:column;align-items:flex-end;">
+                        <div class="bubble">${escapeHtml(msg.text)}</div>
+                        <div class="msg-time" style="margin-right:4px;">Admin · ${formatTime(msg.ts)}</div>
+                    </div>
+                    <div class="msg-avatar-admin">🛠️</div>`;
+            }
+            messagesContainer.appendChild(row);
+        });
+
+        updateSidebarPreview(msgs);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+    }
+
+    function sendReply() {
+        const text = chatInput.value.trim();
+        if (!text) return;
+        const msgs = getMessages();
+        msgs.push({ sender: "admin", text, ts: Date.now() });
+        saveMessages(msgs);
+        chatInput.value = "";
+        chatInput.style.height = "auto";
+        renderMessages();
+    }
+
+    sendBtn.addEventListener("click", sendReply);
+    chatInput.addEventListener("keydown", e => {
+        if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); sendReply(); }
+    });
+    chatInput.addEventListener("input", () => {
+        chatInput.style.height = "auto";
+        chatInput.style.height = Math.min(chatInput.scrollHeight, 100) + "px";
+    });
+
+    clearBtn.addEventListener("click", () => {
+        if (confirm("ลบข้อความทั้งหมดใช่ไหม?")) {
+            localStorage.removeItem(STORAGE_KEY);
+            renderMessages();
+        }
+    });
+
+    // Real-time: cross-tab
+    window.addEventListener("storage", e => {
+        if (e.key === STORAGE_KEY) renderMessages();
+    });
+
+    // Real-time: same-tab polling
+    let lastCount = -1;
+    setInterval(() => {
+        const msgs = getMessages();
+        if (msgs.length !== lastCount) {
+            lastCount = msgs.length;
+            renderMessages();
+        }
+    }, 1500);
+
+    function selectRoom(id) {
+        unreadDot.classList.remove("show");
+        renderMessages();
+    }
+
+    renderMessages();
+    </script>
+</body>
+</html>

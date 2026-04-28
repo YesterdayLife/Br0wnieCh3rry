@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browniech3rry - Home</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">3.+
+
+    <style>
+        /* ===== HERO ===== */
+        .hero-section {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 80px 0 60px;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(214,51,132,0.25) 0%, transparent 65%);
+            top: -150px;
+            right: -100px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(102,126,234,0.2) 0%, transparent 65%);
+            bottom: -100px;
+            left: -80px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(214,51,132,0.2);
+            color: #f472b6;
+            border: 1px solid rgba(214,51,132,0.4);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .hero-title {
+            font-weight: 800;
+            font-size: 3.8rem;
+            color: #fff;
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+        }
+
+        .hero-title .highlight {
+            background: linear-gradient(135deg, #d63384, #f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-text {
+            font-size: 1.05rem;
+            color: rgba(255,255,255,0.7);
+            margin-bottom: 2.2rem;
+            line-height: 1.8;
+        }
+
+        .btn-hero-primary {
+            background: linear-gradient(135deg, #d63384, #b5276d);
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(214,51,132,0.4);
+        }
+
+        .btn-hero-primary:hover {
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(214,51,132,0.5);
+        }
+
+        .btn-hero-secondary {
+            background: rgba(255,255,255,0.1);
+            color: white;
+            border: 2px solid rgba(255,255,255,0.25);
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 500;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-hero-secondary:hover {
+            color: white;
+            background: rgba(255,255,255,0.2);
+            border-color: rgba(255,255,255,0.5);
+        }
+
+        .hero-image-wrap {
+            position: relative;
+        }
+
+        .hero-image-wrap img {
+            border-radius: 30px;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+            border: 3px solid rgba(214,51,132,0.3);
+            width: 100%;
+            max-width: 420px;
+            object-fit: cover;
+            aspect-ratio: 1;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 2.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #f472b6;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: rgba(255,255,255,0.5);
+            margin-top: 4px;
+        }
+
+        /* ===== FEATURES ===== */
+        .features-section {
+            padding: 80px 0;
+            background: #fff;
+        }
+
+        .section-badge {
+            display: inline-block;
+            background: #fdf0f6;
+            color: #d63384;
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-weight: 800;
+            font-size: 2.2rem;
+            color: #1a1a2e;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card {
+            background: #fafafa;
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+            height: 100%;
+        }
+
+        .feature-card:hover {
+            background: #fff;
+            border-color: #f8d7e8;
+            box-shadow: 0 15px 40px rgba(214,51,132,0.1);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, #fdf0f6, #f8d7e8);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 1.6rem;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            font-size: 1rem;
+            color: #1a1a2e;
+            margin-bottom: 8px;
+        }
+
+        .feature-text {
+            font-size: 0.85rem;
+            color: #888;
+            line-height: 1.7;
+        }
+
+        /* ===== PRODUCTS ===== */
+        .products-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #f8f9fa 0%, #fff 100%);
+        }
+
+        .product-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.35s ease;
+            background: #fff;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 50px rgba(214,51,132,0.15);
+        }
+
+        .product-card .card-img-top {
+            height: 260px;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .card-img-top {
+            transform: scale(1.05);
+        }
+
+        .product-card .card-body {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .card-title {
+            font-weight: 700;
+            font-size: 0.95rem;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+        }
+
+        .card-price {
+            color: #d63384;
+            font-weight: 800;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .btn-card {
+            background: transparent;
+            color: #d63384;
+            border: 2px solid #d63384;
+            border-radius: 50px;
+            padding: 8px 24px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.25s ease;
+        }
+
+        .btn-card:hover {
+            background: #d63384;
+            color: white;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            padding: 3.5rem 0 2rem;
+        }
+
+        .footer-brand {
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #f472b6;
+            margin-bottom: 8px;
+        }
+
+        .footer-tagline {
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: rgba(255,255,255,0.6);
+            margin: 0 10px;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            color: #f472b6;
+            transform: translateY(-3px);
+        }
+
+        .footer-divider {
+            border-color: rgba(255,255,255,0.08);
+            margin: 2rem 0 1.5rem;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.4rem; }
+            .hero-section { padding: 100px 0 60px; text-align: center; }
+            .hero-stats { justify-content: center; }
+            .btn-hero-primary, .btn-hero-secondary { width: 100%; justify-content: center; }
+        }
+
+        @media (max-width: 576px) {
+            .hero-title { font-size: 2rem; }
+            .section-title { font-size: 1.7rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hamburger -->
+    <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- Side Menu -->
+    <nav class="menu" id="menu">
+        <div class="menu-brand">Browniech3rry</div>
+        <a href="index.html">🏠 Home</a>
+        <a href="products.html">👗 Products</a>
+        <a href="contact.html">📬 Contact</a>
+        <hr style="border-color: rgba(255,255,255,0.08); margin: 8px 20px;">
+        <a href="input.html">📦 Stock Input</a>
+        <a href="Customer data.html">📋 Customer Data</a>
+        <a href="login.html">🔐 Log In / Log Out</a>
+    </nav>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero-section">
+        <div class="container position-relative" style="z-index:1;">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="hero-badge">✨ New Collection 2026</div>
+                    <h1 class="hero-title">
+                        Style Your Day<br>with <span class="highlight">Browniech3rry</span>
+                    </h1>
+                    <p class="hero-text">
+                        Discover trendy, handpicked fashion pieces made to boost your confidence every day.
+                        From everyday looks to special occasions — styles that make you feel beautiful and uniquely you.
+                    </p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <a href="products.html" class="btn-hero-primary">
+                            Shop Now <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <a href="contact.html" class="btn-hero-secondary">
+                            Contact Us
+                        </a>
+                    </div>
+
+                </div>
+                <div class="col-lg-6 d-none d-md-flex justify-content-center">
+                    <div class="hero-image-wrap">
+                        <img src="picture/logo.jpg" alt="Browniech3rry Hero">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURES ===== -->
+    <section class="features-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="section-badge">Why Choose Us</div>
+                <h2 class="section-title">The Browniech3rry Experience</h2>
+                <p class="text-muted">Everything you need, all in one place</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">👗</div>
+                        <div class="feature-title">Curated Fashion</div>
+                        <p class="feature-text">Handpicked styles that blend trendy aesthetics with everyday comfort.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <div class="feature-title">Fast Delivery</div>
+                        <p class="feature-text">Quick and reliable shipping so your new look arrives right on time.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="feature-card">
+                        <div class="feature-icon">💖</div>
+                        <div class="feature-title">Made with Love</div>
+                        <p class="feature-text">Every piece is selected with care to make you feel confident and beautiful.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BEST SELLERS ===== -->
+    <section class="products-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="section-badge">Top Picks</div>
+                <h2 class="section-title">Best Sellers</h2>
+                <p class="text-muted">Our customers' all-time favourite picks</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div style="overflow:hidden;">
+                            <img src="picture/product1.webp" class="card-img-top" alt="Wild Hibiscus">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Br0wniech3rry Collection - Wild Hibiscus</h5>
+                            <p class="text-muted" style="font-size:0.82rem;">Unique summer-ready outfit set</p>
+                            <p class="card-price">฿2,291.07</p>
+                            <a href="products.html" class="btn-card">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div style="overflow:hidden;">
+                            <img src="picture/product2.webp" class="card-img-top" alt="Obsidian Orchid">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Br0wniech3rry Collection - Obsidian Orchid</h5>
+                            <p class="text-muted" style="font-size:0.82rem;">Unique summer-ready outfit set</p>
+                            <p class="card-price">฿2,291.07</p>
+                            <a href="products.html" class="btn-card">View Details</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div style="overflow:hidden;">
+                            <img src="picture/product3.webp" class="card-img-top" alt="Set 193">
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title">Br0wniech3rry Set - 193</h5>
+                            <p class="text-muted" style="font-size:0.82rem;">Looking for a unique summer outfit?</p>
+                            <p class="card-price">฿1,931.32</p>
+                            <a href="products.html" class="btn-card">View Details</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-5">
+                <a href="products.html" class="btn-hero-primary" style="display:inline-flex;">
+                    View All Products <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <div class="container text-center">
+            <div class="footer-brand">Browniech3rry 🍒</div>
+            <p class="footer-tagline">Sweeten Your Look, Spice Up Your Day</p>
+            <div class="social-links mb-3">
+                <a href="https://www.instagram.com/br0wniech3rry/" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.tiktok.com/@browniech3rry" target="_blank"><i class="fab fa-tiktok"></i></a>
+            </div>
+            <hr class="footer-divider">
+            <p style="color:rgba(255,255,255,0.35); font-size:0.82rem; margin:0;">© 2026 Browniech3rry. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="menu.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

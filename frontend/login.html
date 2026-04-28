@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Browniech3rry - Login</title>
+  <link rel="stylesheet" href="login.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Hamburger Menu -->
+  <div class="hamburger" id="hamburger">
+    <span></span>
+    <span></span>
+    <span></span>
+  </div>
+
+  <nav class="menu" id="menu">
+    <div class="menu-brand">Browniech3rry</div>
+    <a href="index.html">🏠 Home</a>
+    <a href="products.html">👗 Products</a>
+    <a href="contact.html">📬 Contact</a>
+    <hr style="border-color: rgba(255,255,255,0.08); margin: 8px 20px;">
+    <a href="input.html">📦 Stock Input</a>
+    <a href="Customer data.html">📋 Customer Data</a>
+    <a href="login.html">🔐 Log In / Log Out</a>
+  </nav>
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Login Card -->
+  <div class="login-container">
+
+    <!-- Brand -->
+    <div class="login-brand">
+      <div class="brand-logo">🍒</div>
+      <h1>Browniech3rry</h1>
+      <p>Sign in to your account</p>
+    </div>
+
+    <!-- Google Button -->
+    <button class="btn-google" id="googleBtn" type="button">
+      <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+      Continue with Google
+    </button>
+
+    <div class="divider">or sign in with email</div>
+
+    <!-- Login Form -->
+    <form id="loginForm">
+      <div class="input-group">
+        <label for="userId">User ID</label>
+        <input type="text" id="userId" placeholder="Enter your user ID" autocomplete="username">
+      </div>
+
+      <div class="input-group">
+        <label for="password">Password</label>
+        <input type="password" id="password" placeholder="Enter your password" autocomplete="current-password">
+      </div>
+
+      <button type="submit" class="btn-login">Sign In</button>
+      <p id="error" class="error"></p>
+    </form>
+
+    <!-- Footer links -->
+    <div class="login-footer">
+      Don't have an account? <a href="signup.html">Sign up</a>
+    </div>
+    <div class="login-footer" style="margin-top: 8px;">
+      <a href="index.html">← Back to Home</a>
+    </div>
+
+  </div>
+
+  <script src="api.js" defer></script>
+  <script src="login.js" defer></script>
+  <script src="menu.js" defer></script>
+</body>
+</html>

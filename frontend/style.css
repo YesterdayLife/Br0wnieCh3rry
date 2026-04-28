@@ -1,0 +1,220 @@
+/* ===== GLOBAL ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+  --pink: #d63384;
+  --pink-dark: #b5276d;
+  --pink-light: #f8d7e8;
+  --dark: #1a1a2e;
+  --dark-2: #212529;
+  --gray: #6c757d;
+  --bg: #f8f9fa;
+  --white: #ffffff;
+  --shadow: 0 4px 20px rgba(0,0,0,0.08);
+  --shadow-hover: 0 12px 35px rgba(214,51,132,0.2);
+  --radius: 16px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  color: #333;
+}
+
+h4 {
+  margin-bottom: 20px;
+}
+
+table td, table th {
+  vertical-align: middle;
+}
+
+select.form-select-sm {
+  min-width: 110px;
+}
+
+/* ===== HAMBURGER ICON ===== */
+.hamburger {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  z-index: 1051;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: var(--white);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  transition: var(--transition);
+  padding: 8px;
+}
+
+.hamburger:hover {
+  background: var(--pink-light);
+  box-shadow: var(--shadow-hover);
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 22px;
+  background: var(--dark-2);
+  border-radius: 3px;
+  transition: var(--transition);
+}
+
+.hamburger.active {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== SIDE MENU ===== */
+.menu {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 270px;
+  height: 100vh;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+  padding-top: 85px;
+  transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1050;
+  box-shadow: 4px 0 30px rgba(0,0,0,0.25);
+  overflow-y: auto;
+}
+
+.menu.show {
+  left: 0;
+}
+
+.menu a {
+  display: flex;
+  align-items: center;
+  padding: 13px 25px;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: var(--transition);
+  border-left: 3px solid transparent;
+  letter-spacing: 0.3px;
+}
+
+.menu a:hover {
+  background: rgba(214,51,132,0.12);
+  color: #fff;
+  border-left: 3px solid var(--pink);
+  padding-left: 32px;
+}
+
+.menu hr {
+  border-color: rgba(255,255,255,0.08);
+  margin: 8px 20px;
+}
+
+/* Menu brand */
+.menu-brand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 22px 25px 18px;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.3rem;
+  background: rgba(214,51,132,0.15);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  letter-spacing: 0.5px;
+}
+
+.menu-brand::after {
+  content: '🍒';
+  margin-left: 8px;
+}
+
+/* ===== OVERLAY when menu open ===== */
+.menu-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  z-index: 1049;
+  backdrop-filter: blur(2px);
+}
+
+.menu-overlay.show {
+  display: block;
+}
+
+/* ===== LOGOUT BUTTON ===== */
+.logout-btn {
+  position: fixed;
+  top: 18px;
+  right: 18px;
+  background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.85rem;
+  box-shadow: 0 4px 15px rgba(214,51,132,0.35);
+  transition: var(--transition);
+  z-index: 1000;
+  font-family: 'Poppins', sans-serif;
+}
+
+.logout-btn:hover {
+  background: linear-gradient(135deg, var(--pink-dark), #9c1f5a);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(214,51,132,0.4);
+}
+
+/* ===== SHARED FOOTER ===== */
+footer {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #fff;
+  padding: 3rem 0 2rem;
+  margin-top: auto;
+}
+
+.social-links a {
+  color: rgba(255,255,255,0.7);
+  margin: 0 10px;
+  font-size: 1.4rem;
+  transition: var(--transition);
+}
+
+.social-links a:hover {
+  color: var(--pink);
+  transform: translateY(-3px);
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 576px) {
+  .hamburger {
+    top: 12px;
+    left: 12px;
+  }
+  .logout-btn {
+    top: 12px;
+    right: 12px;
+    padding: 8px 14px;
+    font-size: 0.78rem;
+  }
+  .menu {
+    width: 260px;
+  }
+}

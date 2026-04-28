@@ -1,0 +1,322 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 40%, #d63384 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Poppins', sans-serif;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Decorative blobs */
+body::before {
+  content: '';
+  position: absolute;
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, rgba(214,51,132,0.3) 0%, transparent 70%);
+  top: -100px;
+  right: -100px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+body::after {
+  content: '';
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(102,126,234,0.25) 0%, transparent 70%);
+  bottom: -80px;
+  left: -80px;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+/* ===== CARD ===== */
+.login-container {
+  background: rgba(255,255,255,0.97);
+  backdrop-filter: blur(20px);
+  padding: 40px 36px;
+  width: min(420px, 100%);
+  border-radius: 24px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.3), 0 0 0 1px rgba(255,255,255,0.1);
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Brand */
+.login-brand {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.login-brand .brand-logo {
+  font-size: 2.2rem;
+  margin-bottom: 4px;
+}
+
+.login-brand h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #d63384;
+  margin: 0;
+  letter-spacing: -0.5px;
+}
+
+.login-brand p {
+  font-size: 0.85rem;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* ===== DIVIDER ===== */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+  color: #bbb;
+  font-size: 0.8rem;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e5e5e5;
+}
+
+/* ===== GOOGLE BUTTON ===== */
+.btn-google {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #e5e5e5;
+  background: #fff;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.25s ease;
+  margin-bottom: 4px;
+}
+
+.btn-google:hover {
+  border-color: #d63384;
+  background: #fdf0f6;
+  box-shadow: 0 4px 15px rgba(214,51,132,0.12);
+  transform: translateY(-1px);
+}
+
+.btn-google img {
+  width: 20px;
+  height: 20px;
+}
+
+/* ===== FORM ===== */
+.input-group {
+  margin-bottom: 16px;
+}
+
+.input-group label {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #444;
+  letter-spacing: 0.3px;
+}
+
+.input-group input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid #eee;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: #333;
+  transition: all 0.25s ease;
+  background: #fafafa;
+}
+
+.input-group input:focus {
+  outline: none;
+  border-color: #d63384;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(214,51,132,0.08);
+}
+
+/* ===== SUBMIT BUTTON ===== */
+.btn-login {
+  width: 100%;
+  padding: 13px;
+  border: none;
+  background: linear-gradient(135deg, #d63384, #b5276d);
+  color: white;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.25s ease;
+  letter-spacing: 0.3px;
+  margin-top: 4px;
+}
+
+.btn-login:hover {
+  background: linear-gradient(135deg, #b5276d, #9c1f5a);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(214,51,132,0.4);
+}
+
+.btn-login:active {
+  transform: translateY(0);
+}
+
+/* ===== ERROR ===== */
+.error {
+  color: #e53e3e;
+  font-size: 0.82rem;
+  text-align: center;
+  margin-top: 10px;
+  min-height: 20px;
+  font-weight: 500;
+}
+
+/* ===== FOOTER LINKS ===== */
+.login-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 0.83rem;
+  color: #888;
+}
+
+.login-footer a {
+  color: #d63384;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.2s;
+}
+
+.login-footer a:hover {
+  color: #b5276d;
+  text-decoration: underline;
+}
+
+/* ===== HAMBURGER (from style.css override) ===== */
+.hamburger {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  width: 44px;
+  height: 44px;
+  cursor: pointer;
+  z-index: 1051;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  padding: 8px;
+  backdrop-filter: blur(10px);
+}
+
+.hamburger:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 22px;
+  background: #fff;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.hamburger.active {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ===== MENU (from style.css) ===== */
+.menu {
+  position: fixed;
+  top: 0;
+  left: -280px;
+  width: 270px;
+  height: 100vh;
+  background: linear-gradient(180deg, #1a1a2e 0%, #16213e 60%, #0f3460 100%);
+  padding-top: 85px;
+  transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1050;
+  box-shadow: 4px 0 30px rgba(0,0,0,0.25);
+  overflow-y: auto;
+}
+
+.menu.show { left: 0; }
+
+.menu a {
+  display: flex;
+  align-items: center;
+  padding: 13px 25px;
+  color: rgba(255,255,255,0.75);
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  border-left: 3px solid transparent;
+}
+
+.menu a:hover {
+  background: rgba(214,51,132,0.12);
+  color: #fff;
+  border-left: 3px solid #d63384;
+  padding-left: 32px;
+}
+
+.menu-brand {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 22px 25px 18px;
+  color: #fff;
+  font-weight: 700;
+  font-size: 1.3rem;
+  background: rgba(214,51,132,0.15);
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+}
+
+@media (max-width: 480px) {
+  .login-container {
+    padding: 30px 22px;
+  }
+}

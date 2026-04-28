@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Browniech3rry - Customer Data</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+<style>
+  .page-header {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+    padding: 90px 0 40px;
+    position: relative; overflow: hidden;
+  }
+  .page-header::before {
+    content: '';
+    position: absolute;
+    width: 350px; height: 350px;
+    background: radial-gradient(circle, rgba(214,51,132,0.2) 0%, transparent 65%);
+    top: -80px; right: -60px; border-radius: 50%;
+  }
+  .page-header h1 {
+    font-weight: 800; font-size: 2rem;
+    color: #fff; margin-bottom: 4px; position: relative;
+  }
+  .page-header p { color: rgba(255,255,255,0.55); font-size: 0.9rem; position: relative; }
+
+  .admin-card {
+    background: #fff; border-radius: 20px;
+    box-shadow: 0 4px 30px rgba(0,0,0,0.07);
+    padding: 28px; margin-bottom: 24px;
+  }
+
+  .card-section-title {
+    font-weight: 700; font-size: 1rem;
+    color: #1a1a2e; margin-bottom: 16px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  /* Summary cards */
+  .summary-card {
+    background: linear-gradient(135deg, #1a1a2e, #16213e);
+    border-radius: 16px; padding: 20px 22px;
+    color: #fff; text-align: center;
+  }
+  .summary-card .s-number {
+    font-size: 2rem; font-weight: 800; color: #f472b6; line-height: 1;
+  }
+  .summary-card .s-label {
+    font-size: 0.78rem; color: rgba(255,255,255,0.5); margin-top: 4px;
+  }
+
+  /* Search filters */
+  .form-label {
+    font-weight: 600; font-size: 0.8rem; color: #555; letter-spacing: 0.3px;
+  }
+  .form-control, .form-select {
+    border: 2px solid #eee; border-radius: 10px;
+    padding: 10px 13px;
+    font-family: 'Poppins', sans-serif; font-size: 0.88rem;
+    background: #fafafa; transition: all 0.25s;
+  }
+  .form-control:focus, .form-select:focus {
+    border-color: #d63384; background: #fff;
+    box-shadow: 0 0 0 4px rgba(214,51,132,0.08);
+  }
+
+  .btn-search {
+    background: linear-gradient(135deg, #d63384, #b5276d);
+    color: #fff; border: none;
+    padding: 10px 24px; border-radius: 50px;
+    font-weight: 600; font-size: 0.88rem;
+    font-family: 'Poppins', sans-serif; cursor: pointer;
+    transition: all 0.25s;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-search:hover {
+    background: linear-gradient(135deg, #b5276d, #9c1f5a);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(214,51,132,0.35);
+  }
+
+  /* Table */
+  .table-wrapper { border-radius: 16px; overflow: hidden; box-shadow: 0 2px 15px rgba(0,0,0,0.06); }
+  .table { margin: 0; font-size: 0.88rem; }
+  .table thead th {
+    background: #1a1a2e !important; color: #fff;
+    font-weight: 600; border: none;
+    padding: 13px 14px; white-space: nowrap;
+  }
+  .table tbody tr { transition: background 0.2s; }
+  .table tbody tr:hover { background: #fdf0f6; }
+  .table td { padding: 11px 14px; vertical-align: middle; border-color: #f0f0f0; }
+
+  /* Sortable headers */
+  th.sortable {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+    transition: background 0.15s ease;
+  }
+  th.sortable:hover {
+    background: rgba(214,51,132,0.06) !important;
+  }
+  th.sortable .sort-icon {
+    margin-left: 6px;
+    font-weight: 700;
+    color: #aaa;
+  }
+  th.sortable.sorted-active {
+    box-shadow: inset 0 -2px 0 #d63384;
+  }
+  th.sortable.sorted-active .sort-icon {
+    color: #d63384;
+  }
+
+  .status-badge {
+    display: inline-block; padding: 3px 10px;
+    border-radius: 50px; font-size: 0.75rem; font-weight: 600;
+  }
+  .badge-waiting  { background: #fff3cd; color: #856404; }
+  .badge-paid     { background: #d1e7dd; color: #0f5132; }
+  .badge-cancel   { background: #f8d7da; color: #842029; }
+  .badge-shipped  { background: #cff4fc; color: #055160; }
+  .badge-hold     { background: #e2e3e5; color: #41464b; }
+  .badge-re-sale  { background: #e0cffc; color: #432874; }
+
+  .btn-edit, .btn-del {
+    border: none; border-radius: 8px;
+    padding: 5px 12px; font-size: 0.78rem;
+    font-weight: 600; cursor: pointer;
+    font-family: 'Poppins', sans-serif; transition: all 0.2s;
+  }
+  .btn-edit { background: #e9ecef; color: #333; }
+  .btn-edit:hover { background: #d63384; color: #fff; }
+  .btn-del  { background: #f8d7da; color: #842029; margin-left: 4px; }
+  .btn-del:hover  { background: #842029; color: #fff; }
+
+  footer {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    color: #fff; padding: 2rem 0 1.5rem; margin-top: 40px;
+  }
+  .footer-brand { font-size: 1.3rem; font-weight: 800; color: #f472b6; }
+
+  @media (max-width: 576px) {
+    .page-header { padding: 80px 0 30px; }
+    .admin-card { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Hamburger -->
+<div class="hamburger" id="hamburger">
+  <span></span><span></span><span></span>
+</div>
+
+<!-- Side Menu -->
+<nav class="menu" id="menu">
+  <div class="menu-brand">Browniech3rry</div>
+  <a href="index.html">🏠 Home</a>
+  <a href="products.html">👗 Products</a>
+  <a href="contact.html">📬 Contact</a>
+  <hr style="border-color:rgba(255,255,255,0.08);margin:8px 20px;">
+  <a href="input.html">📦 Stock Input</a>
+  <a href="Customer data.html">📋 Customer Data</a>
+  <a href="admin-chat.html">🛠️ Admin Chat</a>
+  <a href="login.html">🔐 Log In / Log Out</a>
+</nav>
+
+<!-- Logout -->
+<a href="login.html"><button class="logout-btn">Log Out</button></a>
+
+<!-- Page Header -->
+<div class="page-header">
+  <div class="container">
+    <h1>📋 Customer Data</h1>
+    <p>View and manage all customer orders</p>
+  </div>
+</div>
+
+<!-- Main Content -->
+<div class="container" style="padding-top:30px; padding-bottom:20px;">
+
+  <!-- Summary Cards -->
+  <div class="row g-3 mb-4" id="summaryRow">
+    <div class="col-6 col-md-3">
+      <div class="summary-card">
+        <div class="s-number" id="totalCount">0</div>
+        <div class="s-label">Total Orders</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="summary-card">
+        <div class="s-number" id="paidCount">0</div>
+        <div class="s-label">Paid</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="summary-card">
+        <div class="s-number" id="waitingCount">0</div>
+        <div class="s-label">Waiting</div>
+      </div>
+    </div>
+    <div class="col-6 col-md-3">
+      <div class="summary-card">
+        <div class="s-number" id="shippedCount">0</div>
+        <div class="s-label">Shipped</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search Filters Card -->
+  <div class="admin-card">
+    <div class="card-section-title">
+      <i class="fas fa-search" style="color:#d63384;"></i> Search & Filter
+    </div>
+    <div class="row g-3 mb-3">
+      <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+        <label class="form-label">Name</label>
+        <input id="name" class="form-control" placeholder="Customer name">
+      </div>
+      <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+        <label class="form-label">Date</label>
+        <input id="date" type="date" class="form-control">
+      </div>
+      <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+        <label class="form-label">Code</label>
+        <input id="code" class="form-control" placeholder="Order code">
+      </div>
+      <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+        <label class="form-label">Price (฿)</label>
+        <input id="price" type="number" class="form-control" placeholder="Amount">
+      </div>
+      <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+        <label class="form-label">Payment</label>
+        <select id="status" class="form-select">
+          <option value="">All Status</option>
+          <option value="waiting">Waiting</option>
+          <option value="paid">Paid</option>
+          <option value="cancel">Cancel</option>
+        </select>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4 col-lg-2">
+        <label class="form-label">Shipping</label>
+        <select id="shipping" class="form-select">
+          <option value="">All Shipping</option>
+          <option value="waiting">Waiting</option>
+          <option value="shipped">Shipped</option>
+          <option value="hold">Hold</option>
+          <option value="re-sale">Re-sale</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="d-flex justify-content-end gap-2">
+      <button type="button" class="btn btn-outline-secondary" id="clearSearchBtn">
+        <i class="fas fa-eraser"></i> Clear Search
+      </button>
+    </div>
+  </div>
+
+  <!-- Table Card -->
+  <div class="admin-card">
+    <div class="card-section-title">
+      <i class="fas fa-table" style="color:#d63384;"></i> Order Records
+    </div>
+    <div class="table-responsive table-wrapper">
+      <table class="table table-hover">
+        <thead>
+          <tr>
+            <th class="sortable" data-column="name">Name <span class="sort-icon" aria-hidden="true">↕</span></th>
+            <th class="sortable" data-column="date">Date <span class="sort-icon" aria-hidden="true">↕</span></th>
+            <th class="sortable" data-column="code">Code <span class="sort-icon" aria-hidden="true">↕</span></th>
+            <th class="sortable" data-column="price">Price <span class="sort-icon" aria-hidden="true">↕</span></th>
+            <th>Payment</th><th>Shipping</th><th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="result"></tbody>
+      </table>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="container text-center">
+    <div class="footer-brand">Browniech3rry 🍒</div>
+    <p style="color:rgba(255,255,255,0.4);font-size:0.8rem;margin-top:6px;">© 2026 Browniech3rry. All rights reserved.</p>
+  </div>
+</footer>
+
+<script src="api.js" defer></script>
+<script src="script.js" defer></script>
+<script src="menu.js" defer></script>
+</body>
+</html>
