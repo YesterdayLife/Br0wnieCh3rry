@@ -48,3 +48,4 @@ signupForm.addEventListener("submit", async function (e) {
     errorEl.textContent = err.message || "สมัครสมาชิกไม่สำเร็จ";
   }
 });
+

@@ -31,10 +31,11 @@ form.addEventListener("submit", async function (e) {
     localStorage.setItem("userId", json.data.user.userId);
     localStorage.setItem("loggedIn", "true"); // backward-compat for any old checks
 
-    window.location.href = "Customer data.html";
+    window.location.href = "customer-data.html";
   } catch (err) {
     errorEl.textContent = err.message || "User ID หรือ Password ไม่ถูกต้อง";
     passwordInput.value = "";
     passwordInput.focus();
   }
 });
+
